@@ -8,6 +8,7 @@
     "build:comp": "python3 -I tools/gen_composition.py",
     "build": "npm run build:audio && npm run build:comp",
     "preview": "cd project && npx hyperframes preview",
-    "render": "cd project && npx hyperframes render --output ../renders/raya2027.mp4"
+    "render": "cd project && npx hyperframes render --output ../renders/raya2027.mp4",
+    "render:offline": "python3 -I tools/mix_and_encode.py frames renders/Raya2027_Final_Hyperframes.mp4"
   }
 }

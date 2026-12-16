@@ -4,7 +4,7 @@ Vertical (1080×1920) Hari Raya ad edited as a **Hyperframes** composition (HTML
 caption, motion graphic and SFX cue locked to the ElevenLabs word timestamps of the voiceover
 (voice: *Zain – Smooth Malay Commercial Ads*).
 
-> Status: **PREVIEW** — final render not done yet.
+> Status: **FINAL** — `renders/Raya2027_Final_Hyperframes.mp4` (1080×1920, 30 fps, 34.9 s, H.264 + AAC, ~−15 LUFS).
 >
 > `project/assets/video.mp4` ialah proksi (360×640, CRF 20, keyframe tiap 0.5 s) daripada `Raya2027_20261216114318.mp4`. Bunyi asal video dimatikan; VO ElevenLabs sahaja + SFX.
 
@@ -52,6 +52,10 @@ Teks burned-in dalam sumber (28–30 s) sengaja dielakkan.
 ```bash
 npm run build          # regenerate VO edit + composition from timings
 npm run preview        # Hyperframes studio preview
-npm run render         # only when approved
+npm run render         # Hyperframes CLI render
+# Offline render used for the delivered final (no CLI available in the build env):
+node tools/serve.mjs project 8770 &
+node tools/render_frames.mjs http://localhost:8770/index.html frames 30 0 1047
+python3 -I tools/mix_and_encode.py frames renders/Raya2027_Final_Hyperframes.mp4
 ```
 Laraskan `data-media-start` pada `<video id="bg">` untuk pilih titik mula footage.
