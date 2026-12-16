@@ -1,0 +1,360 @@
+{
+ "total": 34.9,
+ "story_start": 3.09,
+ "words": [
+  {
+   "text": "Selagi",
+   "start": 0.06,
+   "end": 0.46,
+   "section": "hook"
+  },
+  {
+   "text": "ibu",
+   "start": 0.58,
+   "end": 0.8,
+   "section": "hook"
+  },
+  {
+   "text": "dan",
+   "start": 0.84,
+   "end": 0.98,
+   "section": "hook"
+  },
+  {
+   "text": "ayah",
+   "start": 1.08,
+   "end": 1.32,
+   "section": "hook"
+  },
+  {
+   "text": "masih",
+   "start": 1.38,
+   "end": 1.68,
+   "section": "hook"
+  },
+  {
+   "text": "ada,",
+   "start": 1.78,
+   "end": 2.06,
+   "section": "hook"
+  },
+  {
+   "text": "Dulu,",
+   "start": 3.15,
+   "end": 3.57,
+   "section": "story"
+  },
+  {
+   "text": "setiap",
+   "start": 3.93,
+   "end": 4.33,
+   "section": "story"
+  },
+  {
+   "text": "kali",
+   "start": 4.39,
+   "end": 4.61,
+   "section": "story"
+  },
+  {
+   "text": "tiba",
+   "start": 4.67,
+   "end": 4.91,
+   "section": "story"
+  },
+  {
+   "text": "Aidilfitri,",
+   "start": 4.95,
+   "end": 5.63,
+   "section": "story"
+  },
+  {
+   "text": "kita",
+   "start": 6.01,
+   "end": 6.19,
+   "section": "story"
+  },
+  {
+   "text": "tak",
+   "start": 6.25,
+   "end": 6.41,
+   "section": "story"
+  },
+  {
+   "text": "sabar",
+   "start": 6.49,
+   "end": 6.93,
+   "section": "story"
+  },
+  {
+   "text": "menunggu",
+   "start": 6.99,
+   "end": 7.35,
+   "section": "story"
+  },
+  {
+   "text": "pagi",
+   "start": 7.39,
+   "end": 7.61,
+   "section": "story"
+  },
+  {
+   "text": "raya.",
+   "start": 7.65,
+   "end": 7.99,
+   "section": "story"
+  },
+  {
+   "text": "Baju",
+   "start": 8.37,
+   "end": 8.65,
+   "section": "story"
+  },
+  {
+   "text": "baharu,",
+   "start": 8.69,
+   "end": 9.29,
+   "section": "story"
+  },
+  {
+   "text": "kasut",
+   "start": 9.51,
+   "end": 9.89,
+   "section": "story"
+  },
+  {
+   "text": "baharu,",
+   "start": 9.93,
+   "end": 10.35,
+   "section": "story"
+  },
+  {
+   "text": "hati",
+   "start": 10.73,
+   "end": 11.05,
+   "section": "story"
+  },
+  {
+   "text": "penuh",
+   "start": 11.29,
+   "end": 11.69,
+   "section": "story"
+  },
+  {
+   "text": "gembira.",
+   "start": 11.75,
+   "end": 12.25,
+   "section": "story"
+  },
+  {
+   "text": "Masa",
+   "start": 12.86,
+   "end": 13.2,
+   "section": "story"
+  },
+  {
+   "text": "berlalu,",
+   "start": 13.24,
+   "end": 13.76,
+   "section": "story"
+  },
+  {
+   "text": "kita",
+   "start": 14.14,
+   "end": 14.36,
+   "section": "story"
+  },
+  {
+   "text": "semakin",
+   "start": 14.42,
+   "end": 14.98,
+   "section": "story"
+  },
+  {
+   "text": "dewasa.",
+   "start": 15.02,
+   "end": 15.54,
+   "section": "story"
+  },
+  {
+   "text": "Yang",
+   "start": 15.92,
+   "end": 16.1,
+   "section": "story"
+  },
+  {
+   "text": "tinggal",
+   "start": 16.14,
+   "end": 16.6,
+   "section": "story"
+  },
+  {
+   "text": "hanyalah",
+   "start": 16.94,
+   "end": 17.28,
+   "section": "story"
+  },
+  {
+   "text": "kenangan",
+   "start": 17.32,
+   "end": 17.76,
+   "section": "story"
+  },
+  {
+   "text": "indah",
+   "start": 17.84,
+   "end": 18.24,
+   "section": "story"
+  },
+  {
+   "text": "bersama",
+   "start": 18.28,
+   "end": 18.639,
+   "section": "story"
+  },
+  {
+   "text": "keluarga",
+   "start": 18.68,
+   "end": 19.16,
+   "section": "story"
+  },
+  {
+   "text": "yang",
+   "start": 19.52,
+   "end": 19.7,
+   "section": "story"
+  },
+  {
+   "text": "sentiasa",
+   "start": 19.76,
+   "end": 20.5,
+   "section": "story"
+  },
+  {
+   "text": "dirindui.",
+   "start": 20.54,
+   "end": 21.18,
+   "section": "story"
+  },
+  {
+   "text": "Kini,",
+   "start": 21.79,
+   "end": 22.15,
+   "section": "story"
+  },
+  {
+   "text": "kita",
+   "start": 22.53,
+   "end": 22.83,
+   "section": "story"
+  },
+  {
+   "text": "pula",
+   "start": 22.91,
+   "end": 23.13,
+   "section": "story"
+  },
+  {
+   "text": "mencipta",
+   "start": 23.17,
+   "end": 23.59,
+   "section": "story"
+  },
+  {
+   "text": "kenangan",
+   "start": 23.65,
+   "end": 24.17,
+   "section": "story"
+  },
+  {
+   "text": "bersama",
+   "start": 24.21,
+   "end": 24.57,
+   "section": "story"
+  },
+  {
+   "text": "keluarga.",
+   "start": 24.61,
+   "end": 25.13,
+   "section": "story"
+  },
+  {
+   "text": "Selagi",
+   "start": 25.64,
+   "end": 26.04,
+   "section": "story"
+  },
+  {
+   "text": "ibu",
+   "start": 26.16,
+   "end": 26.38,
+   "section": "story"
+  },
+  {
+   "text": "dan",
+   "start": 26.42,
+   "end": 26.56,
+   "section": "story"
+  },
+  {
+   "text": "ayah",
+   "start": 26.66,
+   "end": 26.9,
+   "section": "story"
+  },
+  {
+   "text": "masih",
+   "start": 26.96,
+   "end": 27.26,
+   "section": "story"
+  },
+  {
+   "text": "ada,",
+   "start": 27.36,
+   "end": 27.64,
+   "section": "story"
+  },
+  {
+   "text": "pulanglah.",
+   "start": 28.2,
+   "end": 28.82,
+   "section": "story"
+  },
+  {
+   "text": "Hargailah",
+   "start": 29.2,
+   "end": 29.96,
+   "section": "story"
+  },
+  {
+   "text": "mereka.",
+   "start": 30.0,
+   "end": 30.48,
+   "section": "story"
+  },
+  {
+   "text": "Selamat",
+   "start": 31.04,
+   "end": 31.62,
+   "section": "story"
+  },
+  {
+   "text": "Hari",
+   "start": 31.68,
+   "end": 31.88,
+   "section": "story"
+  },
+  {
+   "text": "Raya",
+   "start": 31.94,
+   "end": 32.3,
+   "section": "story"
+  },
+  {
+   "text": "Aidilfitri.",
+   "start": 32.38,
+   "end": 33.2,
+   "section": "story"
+  }
+ ]
+}

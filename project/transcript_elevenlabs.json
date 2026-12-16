@@ -1,0 +1,376 @@
+{
+  "generation_links": [
+    {
+      "generation_id": "Xt0ozcsgveHjCbaiFVD7",
+      "kind": "text",
+      "download_url": "https://elevenlabsusercontent.com/database/workspace/603391c11fef4585b9e68cdafd75dbf6/content_generation/8vIBRzM9Hg643Yt2lxXK/Xt0ozcsgveHjCbaiFVD7/content.txt?response-content-disposition=attachment%3B%20filename%3D%22transcript-Xt0ozcsgveHjCbaiFVD7.txt%22&Expires=1797404400&KeyName=assets-cdn-key-1&Signature=ktHx82fADGAtxhhEbMCftnl3Mkc="
+    }
+  ],
+  "generation_links_note": "Give the user each generation_links download_url as a link; opening it shows or downloads the file. If that host is blocked, give its fallback_download_url. Share the flow url only if the user wants to edit the result on the canvas.",
+  "session_id": "8vIBRzM9Hg643Yt2lxXK",
+  "generations": [
+    {
+      "id": "Xt0ozcsgveHjCbaiFVD7",
+      "status": "completed",
+      "model_id": "eleven_scribe_v1",
+      "modality": "text",
+      "created_at_unix_ms": 1797394015949,
+      "price": {
+        "credits": 171.83346938775512,
+        "price_cents": 3.4366693877551024,
+        "cost_fiat_currency": "usd"
+      },
+      "content_url": "https://elevenlabsusercontent.com/database/workspace/603391c11fef4585b9e68cdafd75dbf6/content_generation/8vIBRzM9Hg643Yt2lxXK/Xt0ozcsgveHjCbaiFVD7/content.txt?response-content-disposition=attachment%3B%20filename%3D%22transcript-Xt0ozcsgveHjCbaiFVD7.txt%22&Expires=1797404400&KeyName=assets-cdn-key-1&Signature=ktHx82fADGAtxhhEbMCftnl3Mkc="
+    }
+  ],
+  "all_completed": true,
+  "has_failures": false,
+  "session_ids": [
+    "8vIBRzM9Hg643Yt2lxXK"
+  ],
+  "transcripts": [
+    {
+      "generation_id": "Xt0ozcsgveHjCbaiFVD7",
+      "text": "Dulu, setiap kali tiba Aidilfitri, kita tak sabar menunggu pagi raya. Baju baharu, kasut baharu, hati penuh gembira. Masa berlalu, kita semakin dewasa. Yang tinggal hanyalah kenangan indah bersama keluarga yang sentiasa dirindui. Kini, kita pula mencipta kenangan bersama keluarga. Selagi ibu dan ayah masih ada, pulanglah. Hargailah mereka. Selamat Hari Raya Aidilfitri.",
+      "model_id": "eleven_scribe_v1",
+      "download_url": "https://elevenlabsusercontent.com/database/workspace/603391c11fef4585b9e68cdafd75dbf6/content_generation/8vIBRzM9Hg643Yt2lxXK/Xt0ozcsgveHjCbaiFVD7/content.txt?response-content-disposition=attachment%3B%20filename%3D%22transcript-Xt0ozcsgveHjCbaiFVD7.txt%22&Expires=1797404400&KeyName=assets-cdn-key-1&Signature=ktHx82fADGAtxhhEbMCftnl3Mkc=",
+      "word_count": 53,
+      "words": [
+        {
+          "text": "Dulu,",
+          "type": "word",
+          "start": 0.14,
+          "end": 0.56
+        },
+        {
+          "text": "setiap",
+          "type": "word",
+          "start": 0.92,
+          "end": 1.32
+        },
+        {
+          "text": "kali",
+          "type": "word",
+          "start": 1.38,
+          "end": 1.6
+        },
+        {
+          "text": "tiba",
+          "type": "word",
+          "start": 1.66,
+          "end": 1.9
+        },
+        {
+          "text": "Aidilfitri,",
+          "type": "word",
+          "start": 1.94,
+          "end": 2.62
+        },
+        {
+          "text": "kita",
+          "type": "word",
+          "start": 3.0,
+          "end": 3.18
+        },
+        {
+          "text": "tak",
+          "type": "word",
+          "start": 3.24,
+          "end": 3.4
+        },
+        {
+          "text": "sabar",
+          "type": "word",
+          "start": 3.48,
+          "end": 3.92
+        },
+        {
+          "text": "menunggu",
+          "type": "word",
+          "start": 3.98,
+          "end": 4.34
+        },
+        {
+          "text": "pagi",
+          "type": "word",
+          "start": 4.38,
+          "end": 4.6
+        },
+        {
+          "text": "raya.",
+          "type": "word",
+          "start": 4.64,
+          "end": 4.98
+        },
+        {
+          "text": "Baju",
+          "type": "word",
+          "start": 5.48,
+          "end": 5.76
+        },
+        {
+          "text": "baharu,",
+          "type": "word",
+          "start": 5.8,
+          "end": 6.4
+        },
+        {
+          "text": "kasut",
+          "type": "word",
+          "start": 6.62,
+          "end": 7.0
+        },
+        {
+          "text": "baharu,",
+          "type": "word",
+          "start": 7.04,
+          "end": 7.46
+        },
+        {
+          "text": "hati",
+          "type": "word",
+          "start": 7.9,
+          "end": 8.22
+        },
+        {
+          "text": "penuh",
+          "type": "word",
+          "start": 8.46,
+          "end": 8.86
+        },
+        {
+          "text": "gembira.",
+          "type": "word",
+          "start": 8.92,
+          "end": 9.42
+        },
+        {
+          "text": "Masa",
+          "type": "word",
+          "start": 10.2,
+          "end": 10.54
+        },
+        {
+          "text": "berlalu,",
+          "type": "word",
+          "start": 10.58,
+          "end": 11.1
+        },
+        {
+          "text": "kita",
+          "type": "word",
+          "start": 11.58,
+          "end": 11.8
+        },
+        {
+          "text": "semakin",
+          "type": "word",
+          "start": 11.86,
+          "end": 12.42
+        },
+        {
+          "text": "dewasa.",
+          "type": "word",
+          "start": 12.46,
+          "end": 12.98
+        },
+        {
+          "text": "Yang",
+          "type": "word",
+          "start": 13.52,
+          "end": 13.7
+        },
+        {
+          "text": "tinggal",
+          "type": "word",
+          "start": 13.74,
+          "end": 14.2
+        },
+        {
+          "text": "hanyalah",
+          "type": "word",
+          "start": 14.54,
+          "end": 14.88
+        },
+        {
+          "text": "kenangan",
+          "type": "word",
+          "start": 14.92,
+          "end": 15.36
+        },
+        {
+          "text": "indah",
+          "type": "word",
+          "start": 15.44,
+          "end": 15.84
+        },
+        {
+          "text": "bersama",
+          "type": "word",
+          "start": 15.88,
+          "end": 16.239
+        },
+        {
+          "text": "keluarga",
+          "type": "word",
+          "start": 16.28,
+          "end": 16.76
+        },
+        {
+          "text": "yang",
+          "type": "word",
+          "start": 17.12,
+          "end": 17.3
+        },
+        {
+          "text": "sentiasa",
+          "type": "word",
+          "start": 17.36,
+          "end": 18.1
+        },
+        {
+          "text": "dirindui.",
+          "type": "word",
+          "start": 18.14,
+          "end": 18.78
+        },
+        {
+          "text": "Kini,",
+          "type": "word",
+          "start": 19.38,
+          "end": 19.74
+        },
+        {
+          "text": "kita",
+          "type": "word",
+          "start": 20.26,
+          "end": 20.56
+        },
+        {
+          "text": "pula",
+          "type": "word",
+          "start": 20.64,
+          "end": 20.86
+        },
+        {
+          "text": "mencipta",
+          "type": "word",
+          "start": 20.9,
+          "end": 21.32
+        },
+        {
+          "text": "kenangan",
+          "type": "word",
+          "start": 21.38,
+          "end": 21.9
+        },
+        {
+          "text": "bersama",
+          "type": "word",
+          "start": 21.94,
+          "end": 22.3
+        },
+        {
+          "text": "keluarga.",
+          "type": "word",
+          "start": 22.34,
+          "end": 22.86
+        },
+        {
+          "text": "Selagi",
+          "type": "word",
+          "start": 23.44,
+          "end": 23.84
+        },
+        {
+          "text": "ibu",
+          "type": "word",
+          "start": 23.96,
+          "end": 24.18
+        },
+        {
+          "text": "dan",
+          "type": "word",
+          "start": 24.22,
+          "end": 24.36
+        },
+        {
+          "text": "ayah",
+          "type": "word",
+          "start": 24.46,
+          "end": 24.7
+        },
+        {
+          "text": "masih",
+          "type": "word",
+          "start": 24.76,
+          "end": 25.06
+        },
+        {
+          "text": "ada,",
+          "type": "word",
+          "start": 25.16,
+          "end": 25.44
+        },
+        {
+          "text": "pulanglah.",
+          "type": "word",
+          "start": 25.94,
+          "end": 26.56
+        },
+        {
+          "text": "Hargailah",
+          "type": "word",
+          "start": 27.02,
+          "end": 27.78
+        },
+        {
+          "text": "mereka.",
+          "type": "word",
+          "start": 27.82,
+          "end": 28.3
+        },
+        {
+          "text": "Selamat",
+          "type": "word",
+          "start": 28.92,
+          "end": 29.5
+        },
+        {
+          "text": "Hari",
+          "type": "word",
+          "start": 29.56,
+          "end": 29.76
+        },
+        {
+          "text": "Raya",
+          "type": "word",
+          "start": 29.82,
+          "end": 30.18
+        },
+        {
+          "text": "Aidilfitri.",
+          "type": "word",
+          "start": 30.26,
+          "end": 31.08
+        }
+      ],
+      "words_download_url": "https://elevenlabsusercontent.com/database/workspace/603391c11fef4585b9e68cdafd75dbf6/content_generation/8vIBRzM9Hg643Yt2lxXK/Xt0ozcsgveHjCbaiFVD7/words.json?response-content-disposition=attachment%3B%20filename%3D%22transcript-Xt0ozcsgveHjCbaiFVD7-words.json%22&Expires=1797404400&KeyName=assets-cdn-key-1&Signature=1rXO97CxEkEU-iArwuFhqWTyrUA=",
+      "language_code": "ind",
+      "language_probability": 0.6470750570297241,
+      "spoken_duration_secs": 31.08,
+      "source": {
+        "kind": "audio",
+        "url": "https://elevenlabsusercontent.com/database/workspace/603391c11fef4585b9e68cdafd75dbf6/content_generation/content_asset/yMEKLEX8Q93zAKzEyvSe/asset_preview.mp3?Expires=1797404400&KeyName=assets-cdn-key-1&Signature=qP-hAls_AkMoD_0Hd46yGuqmF4I="
+      },
+      "product_link": {
+        "product": "speech_to_text",
+        "url": "https://elevenlabs.io/app/speech-to-text?mode=switchWorkspace&oobCode=603391c11fef4585b9e68cdafd75dbf6"
+      }
+    }
+  ],
+  "flow_id": "miUu0kbg155JXWQM37LC",
+  "flow_created": false,
+  "url": "https://elevenlabs.io/app/flows/miUu0kbg155JXWQM37LC?mode=switchWorkspace&oobCode=603391c11fef4585b9e68cdafd75dbf6",
+  "flow_url": "https://elevenlabs.io/app/flows/miUu0kbg155JXWQM37LC?mode=switchWorkspace&oobCode=603391c11fef4585b9e68cdafd75dbf6"
+}

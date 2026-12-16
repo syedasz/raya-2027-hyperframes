@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Raya 2027 — Selagi Ibu dan Ayah Masih Ada</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Lora"; src: url("assets/fonts/Lora-Variable.ttf"); font-weight: 400 700; }
+@font-face { font-family: "Lora"; src: url("assets/fonts/Lora-Italic-Variable.ttf"); font-style: italic; font-weight: 400 700; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Bold.ttf"); font-weight: 700; }
+:root { --gold: #F4C95D; --gold2: #E3A83B; --cream: #FFF6E3; --green: #0E3B2E; --ink: #120d06; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink);
+  font-family: "Poppins", sans-serif; color: var(--cream); }
+#root > .clip, #root > audio { position: absolute; inset: 0; }
+
+/* video + grade */
+#vidwrap { --sep: 0; transform-origin: 50% 45%;
+  filter: sepia(calc(var(--sep) * 0.85)) saturate(calc(1 - var(--sep) * 0.3)) contrast(calc(1 + var(--sep) * 0.06)) brightness(calc(1 - var(--sep) * 0.08)); }
+.vseg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(120% 80% at 30% 20%, #3c6b4f 0%, #173d2d 45%, #0b2219 100%);
+  font: 700 54px/1.3 "Poppins"; letter-spacing: 8px; color: rgba(255,246,227,.22); }
+#fallback small { font: 500 30px "Poppins"; letter-spacing: 2px; }
+#fallback::after { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(244,201,93,.05) 0 2px, transparent 2px 90px),
+              repeating-linear-gradient(-45deg, rgba(244,201,93,.05) 0 2px, transparent 2px 90px); }
+#grain { pointer-events: none; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+#vignette { pointer-events: none; background: radial-gradient(110% 75% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); }
+#hookdim, #dim2 { background: linear-gradient(180deg, rgba(8,5,2,.55), rgba(8,5,2,.85)); }
+.flash { background: #fff8e6; }
+
+/* hook */
+#hook { display: flex; align-items: center; justify-content: center; }
+.hookline { width: 900px; text-align: center; font: italic 600 104px/1.18 "Lora"; color: var(--cream);
+  text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+.hw { display: inline-block; margin: 0 10px; }
+#hwdots { color: var(--gold); }
+
+/* section titles */
+#tdulu, #tkini { display: flex; align-items: center; justify-content: center; }
+.bigtitle { font: italic 700 260px/1 "Lora"; color: var(--gold); letter-spacing: -4px;
+  text-shadow: 0 10px 50px rgba(0,0,0,.55); }
+.label { position: absolute; left: 70px; top: 150px; display: flex; align-items: center; gap: 18px;
+  font: 700 38px "Poppins"; letter-spacing: 14px; color: var(--gold); text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.label i { display: block; width: 26px; height: 26px; border: 4px solid var(--gold); transform: rotate(45deg); }
+
+/* checklist */
+.checklist { position: absolute; left: 90px; top: 560px; display: flex; flex-direction: column; gap: 34px; }
+.chip { display: flex; align-items: center; gap: 30px; padding: 26px 46px 26px 34px; border-radius: 80px;
+  background: rgba(14,59,46,.82); border: 3px solid rgba(244,201,93,.7); font: 700 66px "Poppins"; color: var(--cream);
+  box-shadow: 0 16px 40px rgba(0,0,0,.35); width: max-content; }
+.kd { display: block; width: 40px; height: 40px; background: var(--gold); transform: rotate(45deg); border-radius: 6px;
+  box-shadow: inset 0 0 0 7px var(--gold2); }
+
+/* odometer */
+#years { display: flex; flex-direction: column; align-items: center; padding-top: 960px; }
+.odo { height: 210px; overflow: hidden; }
+.odostrip div { height: 210px; font: 700 200px/210px "Lora"; color: var(--cream); text-shadow: 0 8px 40px rgba(0,0,0,.6); }
+.odocap { margin-top: 10px; font: 500 40px "Poppins"; letter-spacing: 16px; color: var(--gold); text-transform: uppercase; }
+
+/* memory frame + leak */
+.frame { position: absolute; inset: 230px 80px 560px; border: 24px solid var(--cream); border-bottom-width: 90px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+#leak { mix-blend-mode: screen; pointer-events: none; overflow: hidden; }
+.leakblob { position: absolute; left: 140px; top: 300px; width: 800px; height: 1300px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,190,90,.75), rgba(255,120,40,.25) 60%, transparent); filter: blur(40px); }
+
+/* letterbox */
+.bar { position: absolute; left: 0; right: 0; height: 190px; background: #000; }
+.bar.top { top: 0; } .bar.bot { bottom: 0; }
+
+/* hero */
+#hero { display: flex; align-items: center; justify-content: center; }
+.hero { font: italic 700 210px/1 "Lora"; color: var(--gold); letter-spacing: -3px;
+  text-shadow: 0 0 60px rgba(244,201,93,.45), 0 10px 40px rgba(0,0,0,.6); }
+
+/* captions */
+.cap { position: absolute; left: 70px; right: 70px; bottom: 330px; text-align: center;
+  font: 700 70px/1.25 "Poppins"; color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 6px 26px rgba(0,0,0,.75); }
+.capbig { position: absolute; left: 80px; right: 80px; top: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 0 26px;
+  align-content: center; justify-content: center; text-align: center;
+  font: italic 600 100px/1.22 "Lora"; color: var(--cream); text-shadow: 0 8px 40px rgba(0,0,0,.7); }
+.w { --hl: 0; display: inline-block; margin: 0 5px; color: color-mix(in srgb, var(--gold) calc(var(--hl) * 100%), currentColor); }
+
+/* outro */
+#outro { background: radial-gradient(90% 60% at 50% 45%, rgba(14,59,46,.92), rgba(5,20,14,.97)); overflow: hidden; }
+.ketupat { position: absolute; left: 50%; top: 50%; width: 1500px; height: 1500px; margin: -750px 0 0 -750px;
+  background: repeating-linear-gradient(45deg, rgba(244,201,93,.5) 0 3px, transparent 3px 120px),
+              repeating-linear-gradient(-45deg, rgba(244,201,93,.5) 0 3px, transparent 3px 120px);
+  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent 100%); mask: radial-gradient(closest-side, #000 30%, transparent 100%); }
+.outro { position: absolute; left: 0; right: 0; top: 700px; text-align: center; }
+.o1 { font: 600 92px "Lora"; color: var(--cream); }
+.o2 { font: italic 700 190px/1.1 "Lora"; color: var(--gold); text-shadow: 0 0 60px rgba(244,201,93,.4); }
+.orule { width: 420px; height: 4px; margin: 40px auto 34px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.o3 { font: 500 44px "Poppins"; letter-spacing: 18px; color: var(--cream); }
+.sp { position: absolute; width: 22px; height: 22px; margin: -11px; background: var(--gold);
+  box-shadow: 0 0 24px 6px rgba(244,201,93,.6); border-radius: 3px; }
+
+</style>
+</head>
+<body>
+<!-- Hyperframes composition: 1080x1920 @30fps, 34.90s. Generated by tools/gen_composition.py from ElevenLabs word timings. -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="34.90" data-width="1080" data-height="1920" data-fps="30">
+<div id="vidwrap" class="clip" data-start="0" data-duration="34.90" data-track-index="1">
+  <div id="fallback"><span>SLOT VIDEO<br><small>assets/video.mp4</small></span></div>
+  <!-- HOOK flash-forward: salam ibu (cium tangan) -->
+  <video id="v0" class="clip vseg" data-start="0.00" data-duration="3.09" data-track-index="1" data-media-start="20.00" src="assets/video.mp4" muted playsinline preload="auto"></video>
+  <!-- DULU: budak dengan sampul duit raya -->
+  <video id="v1" class="clip vseg" data-start="3.09" data-duration="9.67" data-track-index="1" data-media-start="0.00" src="assets/video.mp4" muted playsinline preload="auto"></video>
+  <!-- Masa berlalu: lelaki buka album -->
+  <video id="v2" class="clip vseg" data-start="12.76" data-duration="4.09" data-track-index="1" data-media-start="10.00" src="assets/video.mp4" muted playsinline preload="auto"></video>
+  <!-- Kenangan: foto dalam album -> dissolve -> sebak -->
+  <video id="v3" class="clip vseg" data-start="16.85" data-duration="4.84" data-track-index="1" data-media-start="14.17" src="assets/video.mp4" muted playsinline preload="auto"></video>
+  <!-- KINI: peluk & salam ibu ayah -->
+  <video id="v4" class="clip vseg" data-start="21.69" data-duration="3.55" data-track-index="1" data-media-start="22.75" src="assets/video.mp4" muted playsinline preload="auto"></video>
+  <!-- Callback: salam ibu (shot hook, kini penuh) -->
+  <video id="v5" class="clip vseg" data-start="25.24" data-duration="2.84" data-track-index="1" data-media-start="20.00" src="assets/video.mp4" muted playsinline preload="auto"></video>
+  <!-- pulanglah: close-up sebak -->
+  <video id="v6" class="clip vseg" data-start="28.08" data-duration="1.60" data-track-index="1" data-media-start="26.30" src="assets/video.mp4" muted playsinline preload="auto"></video>
+  <!-- Hargailah: close-up sebak (D) -->
+  <video id="v7" class="clip vseg" data-start="29.68" data-duration="1.01" data-track-index="1" data-media-start="18.95" src="assets/video.mp4" muted playsinline preload="auto"></video>
+  <!-- Outro bg (bawah overlay) -->
+  <video id="v8" class="clip vseg" data-start="30.69" data-duration="4.21" data-track-index="1" data-media-start="23.40" src="assets/video.mp4" muted playsinline preload="auto"></video></div>
+<div id="grain" class="clip" data-start="0" data-duration="34.90" data-track-index="2"></div>
+<div id="vignette" class="clip" data-start="0" data-duration="34.90" data-track-index="2"></div>
+<div id="hookdim" class="clip " data-start="0.00" data-duration="3.24" data-track-index="3"></div>
+<div id="hook" class="clip " data-start="0.00" data-duration="3.14" data-track-index="4"><div class="hookline"><span class="hw" id="hw0">Selagi</span> <span class="hw" id="hw1">ibu</span> <span class="hw" id="hw2">dan</span> <span class="hw" id="hw3">ayah</span> <span class="hw" id="hw4">masih</span> <span class="hw" id="hw5">ada,</span><span class="hw" id="hwdots">…</span></div></div>
+<div id="flash1" class="clip flash" data-start="2.99" data-duration="0.50" data-track-index="9"></div>
+<div id="tdulu" class="clip " data-start="3.05" data-duration="1.50" data-track-index="5"><div class="bigtitle">Dulu</div></div>
+<div id="ldulu" class="clip " data-start="4.35" data-duration="17.39" data-track-index="5"><div class="label"><i></i>DULU</div></div>
+<div id="tkini" class="clip " data-start="21.69" data-duration="1.40" data-track-index="5"><div class="bigtitle kini">Kini</div></div>
+<div id="lkini" class="clip " data-start="22.89" data-duration="2.65" data-track-index="5"><div class="label"><i></i>KINI</div></div>
+<div id="flash2" class="clip flash" data-start="21.64" data-duration="0.60" data-track-index="9"></div>
+<div id="chk" class="clip " data-start="8.22" data-duration="4.63" data-track-index="6"><div class="checklist"><div class="chip" id="chip0"><b class="kd"></b>Baju baharu</div><div class="chip" id="chip1"><b class="kd"></b>Kasut baharu</div><div class="chip" id="chip2"><b class="kd"></b>Hati penuh gembira</div></div></div>
+<div id="years" class="clip " data-start="12.66" data-duration="3.28" data-track-index="6"><div class="odo"><div class="odostrip"><div>2007</div><div>2008</div><div>2009</div><div>2010</div><div>2011</div><div>2012</div><div>2013</div><div>2014</div><div>2015</div><div>2016</div><div>2017</div><div>2018</div><div>2019</div><div>2020</div><div>2021</div><div>2022</div><div>2023</div><div>2024</div><div>2025</div><div>2026</div><div>2027</div></div></div><div class="odocap">masa berlalu</div></div>
+<div id="memframe" class="clip " data-start="15.72" data-duration="5.96" data-track-index="6"><div class="frame"></div></div>
+<div id="leak" class="clip " data-start="17.02" data-duration="4.66" data-track-index="7"><div class="leakblob"></div></div>
+<div id="lbox" class="clip " data-start="25.24" data-duration="5.60" data-track-index="8"><div class="bar top"></div><div class="bar bot"></div></div>
+<div id="dim2" class="clip " data-start="25.24" data-duration="5.70" data-track-index="3"></div>
+<div id="hero" class="clip " data-start="28.08" data-duration="1.05" data-track-index="10"><div class="hero">pulanglah.</div></div>
+<div id="c0" class="clip " data-start="3.03" data-duration="2.93" data-track-index="11"><div class="cap"><span class="w" id="w0_0">Dulu,</span> <span class="w" id="w0_1">setiap</span> <span class="w" id="w0_2">kali</span> <span class="w" id="w0_3">tiba</span> <span class="w" id="w0_4">Aidilfitri,</span></div></div>
+<div id="c1" class="clip " data-start="5.89" data-duration="2.43" data-track-index="11"><div class="cap"><span class="w" id="w1_0">kita</span> <span class="w" id="w1_1">tak</span> <span class="w" id="w1_2">sabar</span> <span class="w" id="w1_3">menunggu</span> <span class="w" id="w1_4">pagi</span> <span class="w" id="w1_5">raya.</span></div></div>
+<div id="c4" class="clip " data-start="12.74" data-duration="1.35" data-track-index="11"><div class="cap"><span class="w" id="w4_0">Masa</span> <span class="w" id="w4_1">berlalu,</span></div></div>
+<div id="c5" class="clip " data-start="14.02" data-duration="1.85" data-track-index="11"><div class="cap"><span class="w" id="w5_0">kita</span> <span class="w" id="w5_1">semakin</span> <span class="w" id="w5_2">dewasa.</span></div></div>
+<div id="c6" class="clip " data-start="15.80" data-duration="2.43" data-track-index="11"><div class="cap"><span class="w" id="w6_0">Yang</span> <span class="w" id="w6_1">tinggal</span> <span class="w" id="w6_2">hanyalah</span> <span class="w" id="w6_3">kenangan</span> <span class="w" id="w6_4">indah</span></div></div>
+<div id="c7" class="clip " data-start="18.16" data-duration="3.52" data-track-index="11"><div class="cap"><span class="w" id="w7_0">bersama</span> <span class="w" id="w7_1">keluarga</span> <span class="w" id="w7_2">yang</span> <span class="w" id="w7_3">sentiasa</span> <span class="w" id="w7_4">dirindui.</span></div></div>
+<div id="c9" class="clip " data-start="22.41" data-duration="1.75" data-track-index="11"><div class="cap"><span class="w" id="w9_0">kita</span> <span class="w" id="w9_1">pula</span> <span class="w" id="w9_2">mencipta</span> <span class="w" id="w9_3">kenangan</span></div></div>
+<div id="c10" class="clip " data-start="24.09" data-duration="1.50" data-track-index="11"><div class="cap"><span class="w" id="w10_0">bersama</span> <span class="w" id="w10_1">keluarga.</span></div></div>
+<div id="c11" class="clip " data-start="25.52" data-duration="2.62" data-track-index="11"><div class="capbig"><span class="w" id="w11_0">Selagi</span> <span class="w" id="w11_1">ibu</span> <span class="w" id="w11_2">dan</span> <span class="w" id="w11_3">ayah</span> <span class="w" id="w11_4">masih</span> <span class="w" id="w11_5">ada,</span></div></div>
+<div id="c13" class="clip " data-start="29.08" data-duration="1.90" data-track-index="11"><div class="capbig"><span class="w" id="w13_0">Hargailah</span> <span class="w" id="w13_1">mereka.</span></div></div>
+<div id="outro" class="clip " data-start="30.69" data-duration="4.21" data-track-index="12"><div class="ketupat"></div><div class="outro">
+  <div class="o1">Selamat Hari Raya</div><div class="o2">Aidilfitri</div><div class="orule"></div>
+  <div class="o3">MAAF ZAHIR &amp; BATIN</div></div><i class="sp" id="sp0" style="left:14%;top:30%"></i><i class="sp" id="sp1" style="left:82%;top:26%"></i><i class="sp" id="sp2" style="left:24%;top:62%"></i><i class="sp" id="sp3" style="left:76%;top:66%"></i><i class="sp" id="sp4" style="left:50%;top:20%"></i><i class="sp" id="sp5" style="left:10%;top:48%"></i><i class="sp" id="sp6" style="left:90%;top:50%"></i><i class="sp" id="sp7" style="left:36%;top:78%"></i><i class="sp" id="sp8" style="left:64%;top:80%"></i><i class="sp" id="sp9" style="left:30%;top:16%"></i><i class="sp" id="sp10" style="left:70%;top:14%"></i><i class="sp" id="sp11" style="left:52%;top:88%"></i></div>
+<audio id="vo" data-start="0" data-duration="34.90" data-track-index="20" data-volume="1" src="assets/vo_edit.mp3" preload="auto"></audio>
+<audio id="sfx0" data-start="1.71" data-duration="1.4" data-track-index="21" data-volume="0.45" src="assets/sfx/riser.mp3" preload="auto" data-sfx="riser"></audio>
+<audio id="sfx1" data-start="2.89" data-duration="0.9" data-track-index="22" data-volume="0.55" src="assets/sfx/whoosh.mp3" preload="auto" data-sfx="whoosh"></audio>
+<audio id="sfx2" data-start="3.03" data-duration="1.6" data-track-index="23" data-volume="0.7" src="assets/sfx/impact.mp3" preload="auto" data-sfx="impact"></audio>
+<audio id="sfx3" data-start="8.31" data-duration="0.12" data-track-index="24" data-volume="0.6" src="assets/sfx/pop.mp3" preload="auto" data-sfx="pop"></audio>
+<audio id="sfx4" data-start="9.45" data-duration="0.12" data-track-index="25" data-volume="0.6" src="assets/sfx/pop.mp3" preload="auto" data-sfx="pop"></audio>
+<audio id="sfx5" data-start="10.67" data-duration="0.12" data-track-index="26" data-volume="0.6" src="assets/sfx/pop.mp3" preload="auto" data-sfx="pop"></audio>
+<audio id="sfx6" data-start="12.76" data-duration="0.9" data-track-index="27" data-volume="0.35" src="assets/sfx/whoosh.mp3" preload="auto" data-sfx="whoosh"></audio>
+<audio id="sfx7" data-start="17.27" data-duration="2.2" data-track-index="28" data-volume="0.35" src="assets/sfx/chime.mp3" preload="auto" data-sfx="chime"></audio>
+<audio id="sfx8" data-start="21.54" data-duration="0.9" data-track-index="29" data-volume="0.5" src="assets/sfx/whoosh.mp3" preload="auto" data-sfx="whoosh"></audio>
+<audio id="sfx9" data-start="21.71" data-duration="1.6" data-track-index="30" data-volume="0.55" src="assets/sfx/impact.mp3" preload="auto" data-sfx="impact"></audio>
+<audio id="sfx10" data-start="25.19" data-duration="0.8" data-track-index="31" data-volume="0.8" src="assets/sfx/heartbeat.mp3" preload="auto" data-sfx="heartbeat"></audio>
+<audio id="sfx11" data-start="28.10" data-duration="1.6" data-track-index="32" data-volume="0.6" src="assets/sfx/impact.mp3" preload="auto" data-sfx="impact"></audio>
+<audio id="sfx12" data-start="30.59" data-duration="0.9" data-track-index="33" data-volume="0.35" src="assets/sfx/whoosh.mp3" preload="auto" data-sfx="whoosh"></audio>
+<audio id="sfx13" data-start="30.99" data-duration="2.2" data-track-index="34" data-volume="0.5" src="assets/sfx/chime.mp3" preload="auto" data-sfx="chime"></audio>
+<audio id="sfx14" data-start="32.98" data-duration="2.2" data-track-index="35" data-volume="0.35" src="assets/sfx/chime.mp3" preload="auto" data-sfx="chime"></audio>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#vidwrap", {"--sep": 0, scale: 1.12}, 0);
+  tl.to("#vidwrap", {scale: 1.0, duration: 3.09, ease: "power1.out"}, 0);
+  tl.set("#vidwrap", {"--sep": 1}, 3.04);
+  tl.to("#vidwrap", {"--sep": 0, duration: 0.6, ease: "power2.out"}, 21.74);
+  tl.to("#vidwrap", {scale: 1.08, duration: 5.24, ease: "sine.inOut"}, 25.44);
+  tl.to("#vidwrap", {scale: 1.0, duration: 1.2, ease: "power2.out"}, 30.74);
+  tl.set("#grain", {opacity: 0}, 0);
+  tl.to("#grain", {opacity: 0.22, duration: 0.3}, 3.04);
+  tl.to("#grain", {opacity: 0, duration: 0.6}, 21.74);
+  tl.set("#hookdim", {opacity: 0.42}, 0);
+  tl.to("#hookdim", {opacity: 0, duration: 0.25}, 2.97);
+  tl.fromTo("#hw0", {opacity: 0, y: 40, scale: 0.9}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out"}, 0.02);
+  tl.fromTo("#hw1", {opacity: 0, y: 40, scale: 0.9}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out"}, 0.54);
+  tl.fromTo("#hw2", {opacity: 0, y: 40, scale: 0.9}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out"}, 0.80);
+  tl.fromTo("#hw3", {opacity: 0, y: 40, scale: 0.9}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out"}, 1.04);
+  tl.fromTo("#hw4", {opacity: 0, y: 40, scale: 0.9}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out"}, 1.34);
+  tl.fromTo("#hw5", {opacity: 0, y: 40, scale: 0.9}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out"}, 1.74);
+  tl.fromTo("#hwdots", {opacity: 0}, {opacity: 1, duration: 0.3}, 2.16);
+  tl.to("#hook .hookline", {scale: 1.35, opacity: 0, duration: 0.3, ease: "power2.in"}, 2.81);
+  tl.fromTo("#flash1", {opacity: 0.9}, {opacity: 0, duration: 0.4, ease: "power2.out"}, 3.01);
+  tl.fromTo("#tdulu .bigtitle", {opacity: 0, scale: 1.5}, {opacity: 1, scale: 1, duration: 0.45, ease: "expo.out"}, 3.05);
+  tl.to("#tdulu .bigtitle", {opacity: 0, y: -60, duration: 0.35, ease: "power2.in"}, 4.15);
+  tl.fromTo("#ldulu .label", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.4, ease: "power3.out"}, 4.35);
+  tl.fromTo("#tkini .bigtitle", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)"}, 21.71);
+  tl.to("#tkini .bigtitle", {opacity: 0, y: -60, duration: 0.35, ease: "power2.in"}, 22.64);
+  tl.fromTo("#lkini .label", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.4, ease: "power3.out"}, 22.89);
+  tl.fromTo("#flash2", {opacity: 0.85}, {opacity: 0, duration: 0.5, ease: "power2.out"}, 21.67);
+  tl.fromTo("#chip0", {opacity: 0, x: -80, scale: 0.85}, {opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)"}, 8.29);
+  tl.fromTo("#chip1", {opacity: 0, x: -80, scale: 0.85}, {opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)"}, 9.43);
+  tl.fromTo("#chip2", {opacity: 0, x: -80, scale: 0.85}, {opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)"}, 10.65);
+  tl.to("#chk .checklist", {opacity: 0, y: -40, duration: 0.35, ease: "power2.in"}, 12.55);
+  tl.fromTo("#years", {opacity: 0}, {opacity: 1, duration: 0.3}, 12.66);
+  tl.fromTo("#years .odostrip", {y: 0}, {y: -4200, duration: 2.68, ease: "power3.inOut"}, 12.86);
+  tl.to("#years", {opacity: 0, duration: 0.3}, 15.79);
+  tl.fromTo("#memframe .frame", {opacity: 0, scale: 1.08, rotation: 0}, {opacity: 1, scale: 1, rotation: -1.5, duration: 0.8, ease: "power3.out"}, 17.12);
+  tl.to("#memframe .frame", {opacity: 0, duration: 0.4}, 21.38);
+  tl.fromTo("#leak .leakblob", {x: -700, opacity: 0}, {x: 700, opacity: 0.8, duration: 4.46, ease: "sine.inOut"}, 17.02);
+  tl.fromTo("#lbox .top", {y: -200}, {y: 0, duration: 0.6, ease: "power3.out"}, 25.24);
+  tl.fromTo("#lbox .bot", {y: 200}, {y: 0, duration: 0.6, ease: "power3.out"}, 25.24);
+  tl.to("#lbox .top", {y: -200, duration: 0.5, ease: "power2.in"}, 30.54);
+  tl.to("#lbox .bot", {y: 200, duration: 0.5, ease: "power2.in"}, 30.54);
+  tl.fromTo("#dim2", {opacity: 0}, {opacity: 0.45, duration: 0.6}, 25.24);
+  tl.fromTo("#hero .hero", {opacity: 0, scale: 1.3}, {opacity: 1, scale: 1, duration: 0.5, ease: "expo.out"}, 28.10);
+  tl.to("#hero .hero", {opacity: 0, scale: 0.96, duration: 0.25}, 28.95);
+  tl.fromTo("#c0 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 3.03);
+  tl.to("#c0 > div", {opacity: 0, duration: 0.15}, 5.79);
+  tl.fromTo("#w0_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 3.15);
+  tl.to("#w0_0", {"--hl": 0, scale: 1, duration: 0.15}, 3.60);
+  tl.fromTo("#w0_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 3.93);
+  tl.to("#w0_1", {"--hl": 0, scale: 1, duration: 0.15}, 4.36);
+  tl.fromTo("#w0_2", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 4.39);
+  tl.to("#w0_2", {"--hl": 0, scale: 1, duration: 0.15}, 4.64);
+  tl.fromTo("#w0_3", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 4.67);
+  tl.to("#w0_3", {"--hl": 0, scale: 1, duration: 0.15}, 4.94);
+  tl.fromTo("#w0_4", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 4.95);
+  tl.to("#w0_4", {"--hl": 0, scale: 1, duration: 0.15}, 5.66);
+  tl.fromTo("#c1 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 5.89);
+  tl.to("#c1 > div", {opacity: 0, duration: 0.15}, 8.15);
+  tl.fromTo("#w1_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 6.01);
+  tl.to("#w1_0", {"--hl": 0, scale: 1, duration: 0.15}, 6.22);
+  tl.fromTo("#w1_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 6.25);
+  tl.to("#w1_1", {"--hl": 0, scale: 1, duration: 0.15}, 6.44);
+  tl.fromTo("#w1_2", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 6.49);
+  tl.to("#w1_2", {"--hl": 0, scale: 1, duration: 0.15}, 6.96);
+  tl.fromTo("#w1_3", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 6.99);
+  tl.to("#w1_3", {"--hl": 0, scale: 1, duration: 0.15}, 7.38);
+  tl.fromTo("#w1_4", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 7.39);
+  tl.to("#w1_4", {"--hl": 0, scale: 1, duration: 0.15}, 7.64);
+  tl.fromTo("#w1_5", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 7.65);
+  tl.to("#w1_5", {"--hl": 0, scale: 1, duration: 0.15}, 8.02);
+  tl.fromTo("#c4 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 12.74);
+  tl.to("#c4 > div", {opacity: 0, duration: 0.15}, 13.92);
+  tl.fromTo("#w4_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 12.86);
+  tl.to("#w4_0", {"--hl": 0, scale: 1, duration: 0.15}, 13.23);
+  tl.fromTo("#w4_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 13.24);
+  tl.to("#w4_1", {"--hl": 0, scale: 1, duration: 0.15}, 13.79);
+  tl.fromTo("#c5 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 14.02);
+  tl.to("#c5 > div", {opacity: 0, duration: 0.15}, 15.70);
+  tl.fromTo("#w5_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 14.14);
+  tl.to("#w5_0", {"--hl": 0, scale: 1, duration: 0.15}, 14.39);
+  tl.fromTo("#w5_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 14.42);
+  tl.to("#w5_1", {"--hl": 0, scale: 1, duration: 0.15}, 15.01);
+  tl.fromTo("#w5_2", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 15.02);
+  tl.to("#w5_2", {"--hl": 0, scale: 1, duration: 0.15}, 15.57);
+  tl.fromTo("#c6 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 15.80);
+  tl.to("#c6 > div", {opacity: 0, duration: 0.15}, 18.06);
+  tl.fromTo("#w6_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 15.92);
+  tl.to("#w6_0", {"--hl": 0, scale: 1, duration: 0.15}, 16.13);
+  tl.fromTo("#w6_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 16.14);
+  tl.to("#w6_1", {"--hl": 0, scale: 1, duration: 0.15}, 16.63);
+  tl.fromTo("#w6_2", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 16.94);
+  tl.to("#w6_2", {"--hl": 0, scale: 1, duration: 0.15}, 17.31);
+  tl.fromTo("#w6_3", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 17.32);
+  tl.to("#w6_3", {"--hl": 0, scale: 1, duration: 0.15}, 17.79);
+  tl.fromTo("#w6_4", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 17.84);
+  tl.to("#w6_4", {"--hl": 0, scale: 1, duration: 0.15}, 18.27);
+  tl.fromTo("#c7 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 18.16);
+  tl.to("#c7 > div", {opacity: 0, duration: 0.15}, 21.51);
+  tl.fromTo("#w7_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 18.28);
+  tl.to("#w7_0", {"--hl": 0, scale: 1, duration: 0.15}, 18.67);
+  tl.fromTo("#w7_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 18.68);
+  tl.to("#w7_1", {"--hl": 0, scale: 1, duration: 0.15}, 19.19);
+  tl.fromTo("#w7_2", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 19.52);
+  tl.to("#w7_2", {"--hl": 0, scale: 1, duration: 0.15}, 19.73);
+  tl.fromTo("#w7_3", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 19.76);
+  tl.to("#w7_3", {"--hl": 0, scale: 1, duration: 0.15}, 20.53);
+  tl.fromTo("#w7_4", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 20.54);
+  tl.to("#w7_4", {"--hl": 0, scale: 1, duration: 0.15}, 21.21);
+  tl.fromTo("#c9 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 22.41);
+  tl.to("#c9 > div", {opacity: 0, duration: 0.15}, 23.99);
+  tl.fromTo("#w9_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 22.53);
+  tl.to("#w9_0", {"--hl": 0, scale: 1, duration: 0.15}, 22.86);
+  tl.fromTo("#w9_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 22.91);
+  tl.to("#w9_1", {"--hl": 0, scale: 1, duration: 0.15}, 23.16);
+  tl.fromTo("#w9_2", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 23.17);
+  tl.to("#w9_2", {"--hl": 0, scale: 1, duration: 0.15}, 23.62);
+  tl.fromTo("#w9_3", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 23.65);
+  tl.to("#w9_3", {"--hl": 0, scale: 1, duration: 0.15}, 24.20);
+  tl.fromTo("#c10 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 24.09);
+  tl.to("#c10 > div", {opacity: 0, duration: 0.15}, 25.42);
+  tl.fromTo("#w10_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 24.21);
+  tl.to("#w10_0", {"--hl": 0, scale: 1, duration: 0.15}, 24.60);
+  tl.fromTo("#w10_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 24.61);
+  tl.to("#w10_1", {"--hl": 0, scale: 1, duration: 0.15}, 25.16);
+  tl.fromTo("#c11 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 25.52);
+  tl.to("#c11 > div", {opacity: 0, duration: 0.15}, 27.97);
+  tl.fromTo("#w11_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 25.64);
+  tl.to("#w11_0", {"--hl": 0, scale: 1, duration: 0.15}, 26.07);
+  tl.fromTo("#w11_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 26.16);
+  tl.to("#w11_1", {"--hl": 0, scale: 1, duration: 0.15}, 26.41);
+  tl.fromTo("#w11_2", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 26.42);
+  tl.to("#w11_2", {"--hl": 0, scale: 1, duration: 0.15}, 26.59);
+  tl.fromTo("#w11_3", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 26.66);
+  tl.to("#w11_3", {"--hl": 0, scale: 1, duration: 0.15}, 26.93);
+  tl.fromTo("#w11_4", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 26.96);
+  tl.to("#w11_4", {"--hl": 0, scale: 1, duration: 0.15}, 27.29);
+  tl.fromTo("#w11_5", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 27.36);
+  tl.to("#w11_5", {"--hl": 0, scale: 1, duration: 0.15}, 27.67);
+  tl.fromTo("#c13 > div", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, ease: "power2.out"}, 29.08);
+  tl.to("#c13 > div", {opacity: 0, duration: 0.15}, 30.81);
+  tl.fromTo("#w13_0", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 29.20);
+  tl.to("#w13_0", {"--hl": 0, scale: 1, duration: 0.15}, 29.99);
+  tl.fromTo("#w13_1", {"--hl": 0, scale: 1}, {"--hl": 1, scale: 1.08, duration: 0.1}, 30.00);
+  tl.to("#w13_1", {"--hl": 0, scale: 1, duration: 0.15}, 30.51);
+  tl.fromTo("#outro", {opacity: 0}, {opacity: 1, duration: 0.5}, 30.69);
+  tl.fromTo("#outro .ketupat", {scale: 1.2, rotation: 0, opacity: 0}, {scale: 1, rotation: 8, opacity: 0.35, duration: 3.5, ease: "power2.out"}, 30.69);
+  tl.fromTo("#outro .o1", {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: 0.6, ease: "power3.out"}, 30.94);
+  tl.fromTo("#outro .o2", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)"}, 32.28);
+  tl.fromTo("#outro .orule", {scale: 0}, {scale: 1, duration: 0.6, ease: "power3.out"}, 32.78);
+  tl.fromTo("#outro .o3", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.out"}, 33.08);
+  tl.fromTo("#sp0", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 31.24);
+  tl.to("#sp0", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 31.59);
+  tl.fromTo("#sp1", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 31.41);
+  tl.to("#sp1", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 31.76);
+  tl.fromTo("#sp2", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 31.58);
+  tl.to("#sp2", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 31.93);
+  tl.fromTo("#sp3", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 31.75);
+  tl.to("#sp3", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 32.10);
+  tl.fromTo("#sp4", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 31.92);
+  tl.to("#sp4", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 32.27);
+  tl.fromTo("#sp5", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 32.09);
+  tl.to("#sp5", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 32.44);
+  tl.fromTo("#sp6", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 32.26);
+  tl.to("#sp6", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 32.61);
+  tl.fromTo("#sp7", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 32.43);
+  tl.to("#sp7", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 32.78);
+  tl.fromTo("#sp8", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 32.60);
+  tl.to("#sp8", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 32.95);
+  tl.fromTo("#sp9", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 32.77);
+  tl.to("#sp9", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 33.12);
+  tl.fromTo("#sp10", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 32.94);
+  tl.to("#sp10", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 33.29);
+  tl.fromTo("#sp11", {opacity: 0, scale: 0, rotation: 45}, {opacity: 1, scale: 1, rotation: 45, duration: 0.25, ease: "back.out(3)"}, 33.11);
+  tl.to("#sp11", {opacity: 0.25, scale: 0.6, duration: 0.6, ease: "sine.inOut"}, 33.46);
+  tl.set({}, {}, 34.90);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  // fallback card when assets/video.mp4 is not present yet
+  document.querySelectorAll("video.vseg").forEach(v => v.addEventListener("error", () => v.style.display = "none"));
+</script>
+</body>
+</html>

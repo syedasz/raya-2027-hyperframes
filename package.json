@@ -1,0 +1,13 @@
+{
+  "name": "raya-2027-hyperframes",
+  "private": true,
+  "description": "Raya 2027 vertical ad — Hyperframes composition synced to ElevenLabs VO (Zain)",
+  "scripts": {
+    "build:audio": "python3 -I tools/build_audio.py",
+    "build:sfx": "bash tools/build_sfx.sh",
+    "build:comp": "python3 -I tools/gen_composition.py",
+    "build": "npm run build:audio && npm run build:comp",
+    "preview": "cd project && npx hyperframes preview",
+    "render": "cd project && npx hyperframes render --output ../renders/raya2027.mp4"
+  }
+}
